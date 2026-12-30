@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F3EFE6">
+  <title>Jay (@pdev.jay) — 바이브코딩 · 솔로빌더</title>
+  <meta name="description" content="AI로 기획·개발·출시까지. 작은 앱과 실전 노하우 기록 중.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pdev-jay.github.io/">
+  <link rel="canonical" href="https://pdev-jay.github.io/">
+  <meta property="og:title" content="Jay (@pdev.jay) — 바이브코딩 · 솔로빌더">
+  <meta property="og:description" content="AI로 기획·개발·출시까지. 작은 앱과 실전 노하우 기록 중.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-center: #F6F2EA;
+      --bg-mid: #F3EFE6;
+      --bg-edge: #ECE6DA;
+      --ink: #1B2531;
+      --ink-body: #3D454E;
+      --ink-sub: #56524A;
+      --ink-muted: #7A7469;
+      --rule: #D5CEC2;
+      --accent: #163A5F;
+      --hover: rgba(27, 37, 49, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      position: relative;
+      background: radial-gradient(ellipse at 50% 25%, var(--bg-center) 0%, var(--bg-mid) 55%, var(--bg-edge) 100%);
+      color: var(--ink);
+      font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 48px 24px 36px;
+    }
+
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.05;
+      mix-blend-mode: multiply;
+      z-index: 10;
+    }
+
+    .paper-fibers {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.028;
+      mix-blend-mode: multiply;
+      z-index: 10;
+    }
+
+    main {
+      width: 100%;
+      max-width: 480px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 84px);
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 36px;
+    }
+
+    .stamp-wrap {
+      width: 132px;
+      height: 106px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: -10px;
+      margin-bottom: 18px;
+      mix-blend-mode: multiply;
+    }
+
+    .stamp-wrap img {
+      width: 158px;
+      height: 158px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(1.13) contrast(1.42);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .handle {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #6E695F;
+      letter-spacing: -0.01em;
+    }
+
+    .bio {
+      margin-top: 18px;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.62;
+      color: var(--ink-body);
+      letter-spacing: -0.01em;
+    }
+
+    section {
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .link-list {
+      list-style: none;
+      width: 100%;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .link-list li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      min-height: 62px;
+      padding: 15px 6px;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 6px;
+      transition: background-color 0.16s ease;
+    }
+
+    .link-row:hover {
+      background-color: var(--hover);
+    }
+
+    .link-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      background-color: var(--hover);
+    }
+
+    .link-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .link-title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .link-tag {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .link-desc {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--ink-sub);
+      letter-spacing: -0.01em;
+    }
+
+    .arrow {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+      line-height: 1;
+    }
+
+    .link-row:hover .arrow,
+    .link-row:focus-visible .arrow {
+      transform: translate(2px, -2px);
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 56px 32px 44px;
+      }
+
+      main {
+        min-height: calc(100vh - 100px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="paper-grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="4" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain)" />
+  </svg>
+  <svg class="paper-fibers" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <filter id="fibers">
+      <feTurbulence type="turbulence" baseFrequency="0.04 0.35" numOctaves="2" seed="7" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#fibers)" />
+  </svg>
+
+  <main>
+    <header>
+      <div class="stamp-wrap">
+        <img src="./stamp.png" alt="PDEV JAY">
+      </div>
+      <h1>Jay</h1>
+      <p class="handle">@pdev.jay · 바이브코딩 · 솔로빌더</p>
+      <p class="bio">AI로 기획·개발·출시까지<br>작은 앱과 실전 노하우 기록 중</p>
+    </header>
+
+    <section aria-labelledby="section-logs">
+      <h2 id="section-logs" class="section-label">기록</h2>
+      <ul class="link-list">
+        <li>
+          <a class="link-row" href="https://gogunbuntu.tistory.com" target="_blank" rel="noopener noreferrer">
+            <div class="link-meta">
+              <div class="link-title-line">
+                <span class="link-title">개발 블로그</span>
+              </div>
+              <span class="link-desc">iOS · 백엔드 · 실서비스 트러블슈팅 기록</span>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://www.threads.net/@pdev.jay" target="_blank" rel="noopener noreferrer">
+            <div class="link-meta">
+              <div class="link-title-line">
+                <span class="link-title">Threads</span>
+              </div>
+              <span class="link-desc">짧은 개발 메모와 출시 과정</span>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://www.instagram.com/pdev.jay/" target="_blank" rel="noopener noreferrer">
+            <div class="link-meta">
+              <div class="link-title-line">
+                <span class="link-title">Instagram</span>
+              </div>
+              <span class="link-desc">바이브코딩·1인 개발 노트</span>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="section-apps">
+      <h2 id="section-apps" class="section-label">만든 앱</h2>
+      <ul class="link-list">
+        <li>
+          <a class="link-row" href="https://apps.apple.com/kr/app/commute-now/id6848898137" target="_blank" rel="noopener noreferrer">
+            <div class="link-meta">
+              <div class="link-title-line">
+                <span class="link-title">Commute Now</span>
+                <span class="link-tag">iOS</span>
+              </div>
+              <span class="link-desc">버스·지하철 실시간 도착 비교 · 잠금화면 자동 팝업</span>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© 2026 pdev.jay</span>
+    </footer>
+  </main>
+</body>
+</html>
