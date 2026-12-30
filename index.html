@@ -49,7 +49,7 @@
       display: flex;
       justify-content: center;
       overflow-x: hidden;
-      padding: 48px 24px 36px;
+      padding: 44px 24px calc(72px + env(safe-area-inset-bottom));
     }
 
     .paper-grain {
@@ -91,23 +91,13 @@
     }
 
     .stamp-wrap {
-      width: 132px;
-      height: 106px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: -10px;
-      margin-bottom: 18px;
-      mix-blend-mode: multiply;
+      margin-bottom: 20px;
     }
 
     .stamp-wrap img {
-      width: 158px;
-      height: 158px;
-      object-fit: cover;
+      width: 112px;
+      height: auto;
       display: block;
-      filter: brightness(1.13) contrast(1.42);
     }
 
     h1 {
@@ -276,7 +266,7 @@
   <main>
     <header>
       <div class="stamp-wrap">
-        <img src="./stamp.png" alt="PDEV JAY">
+        <img src="./stamp.png?v=2" alt="PDEV JAY">
       </div>
       <h1>Jay</h1>
       <p class="handle">@pdev.jay · 바이브코딩 · 솔로빌더</p>
